@@ -71,5 +71,13 @@ pipeline {
                 }
             }
         }
+stage('Hostname') {
+    steps {
+        script {
+            runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} openssl x509 -in /tls/server.crt -noout -ext subjectAltName")
+        }
+    }
+}
+        
     }
 }
