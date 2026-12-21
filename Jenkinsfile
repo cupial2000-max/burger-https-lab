@@ -40,7 +40,8 @@ stage('Validity') {
     steps {
         script {
             runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} openssl verify -CAfile /tls/ca.crt /tls/server.crt")
-            runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} openssl x509 -in /tls/server.crt -noout -checkend 864000")
+            runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} openssl x509 -in /tls/server.crt -noout -checkend 3456000")
+
             runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} openssl x509 -in /tls/ca.crt -noout -checkend 864000")
         }
     }
