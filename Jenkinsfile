@@ -75,8 +75,7 @@ stage('Hostname') {
     steps {
         script {
             runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} openssl x509 -in /tls/server.crt -noout -ext subjectAltName")
-            def wrongName = runCommand("docker run --rm --network burger-tls-net -v burger-tls:/tls:ro ${env.TLS_TOOLS} curl --cacert /tls/ca.crt --connect-to inna-nazwa.test:8443:burger-https:8443 --fail --silent --show-error --max-time 5 <a class='token url-link' href='https://inna-nazwa.test:8443/'>https://inna-nazwa.test:8443/</a>", true)
-            if (wrongName != 60) {
+def wrongName = runCommand("docker run --rm --network burger-tls-net -v burger-tls:/tls:ro ${env.TLS_TOOLS} curl --cacert /tls/ca.crt --connect-to inna-nazwa.test:8443:burger-https:8443 --fail --silent --show-error --max-time 5 https://inna-nazwa.test:8443/", true)            if (wrongName != 60) {
             error("Oczekiwano odrzucenia nazwy, otrzymano kod ${wrongName}")
                 }
             echo 'Klient odrzucil nazwe nieobecna w certyfikacie.'
