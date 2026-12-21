@@ -31,5 +31,18 @@ pipeline {
                 }
             }
         }
+        stage('Publish') {
+    steps {
+        script {
+            docker.build(env.HTTPS_IMAGE, 'site')
+            if (runCommand('docker network inspect burger-tls-net', true) != 0) {
+                runCommand('docker network create burger-tls-net')
+            }
+            runCommand("docker run --rm -v burger-tls:/tls:ro ${env.HTTPS_IMAGE} httpd -t")
+            runCommand('docker rm -f burger-https', true)
+            runCommand("docker run -d --name burger-https --network burger-tls-net -p 127.0.0.1:8443:8443 -v burger-tls:/tls:ro ${env.HTTPS_IMAGE}")
+        }
+    }
+}
     }
 }
