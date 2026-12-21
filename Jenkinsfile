@@ -46,6 +46,13 @@ stage('Validity') {
         }
     }
 }
+        stage('Key Pair') {
+    steps {
+        script {
+            runCommand("docker run --rm -v burger-tls:/tls:ro ${env.TLS_TOOLS} sh /tools/check-key.sh /tls/server.crt /tls/server.key")
+        }
+    }
+}
         stage('Publish') {
             steps {
                 script {
