@@ -44,5 +44,12 @@ pipeline {
         }
     }
 }
+        stage('Trust') {
+    steps {
+        script {
+            runCommand("docker run --rm --network burger-tls-net -v burger-tls:/tls:ro ${env.TLS_TOOLS} curl --cacert /tls/ca.crt --fail --silent --show-error --retry 5 --retry-connrefused --retry-delay 1 --max-time 5 <a class="token url-link" href="https://burger-https:8443/">https://burger-https:8443/</a>")
+        }
+    }
+}
     }
 }
