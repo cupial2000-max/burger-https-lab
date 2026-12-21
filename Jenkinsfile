@@ -34,7 +34,7 @@ parameters {
                 script {
                     runCommand('docker volume create burger-ca')
                     runCommand('docker volume create burger-tls')
-                    runCommand("docker run --rm -v burger-ca:/ca -v burger-tls:/tls ${env.TLS_TOOLS} sh /tools/create.sh")
+                    runCommand("docker run --rm -e RENEW_CERT=${params.RENEW_CERT} -v burger-ca:/ca -v burger-tls:/tls ${env.TLS_TOOLS} sh /tools/create.sh")
                 }
             }
         }
