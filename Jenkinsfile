@@ -12,7 +12,9 @@ pipeline {
     options {
         disableConcurrentBuilds()
     }
-
+parameters {
+    booleanParam(name: 'RENEW_CERT', defaultValue: false, description: 'Wystaw nowy certyfikat i klucz serwera')
+}
     environment {
         TLS_TOOLS = "burger-tls-tools:${env.BUILD_NUMBER}"
         HTTPS_IMAGE = "burger-https:${env.BUILD_NUMBER}"
